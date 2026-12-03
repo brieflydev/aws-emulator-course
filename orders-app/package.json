@@ -1,0 +1,32 @@
+{
+  "name": "orders-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "check": "node src/check-connection.ts",
+    "setup": "node src/setup.ts",
+    "place-order": "node src/place-order.ts",
+    "orders": "node src/list-orders.ts",
+    "worker": "node src/worker.ts",
+    "teardown": "node src/teardown.ts",
+    "test": "node scripts/test-with-emulator.ts",
+    "test:running": "node --test \"tests/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "3.1179.0",
+    "@aws-sdk/client-s3": "3.1179.0",
+    "@aws-sdk/client-sns": "3.1179.0",
+    "@aws-sdk/client-sqs": "3.1179.0",
+    "@aws-sdk/client-sts": "3.1179.0",
+    "@aws-sdk/lib-dynamodb": "3.1179.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "typescript": "7.0.2"
+  }
+}
