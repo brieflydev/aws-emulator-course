@@ -1,8 +1,9 @@
 import { randomUUID } from 'node:crypto';
 import { GetCommand, PutCommand, ScanCommand, UpdateCommand } from '@aws-sdk/lib-dynamodb';
 import { GetObjectCommand, PutObjectCommand } from '@aws-sdk/client-s3';
-import { db, s3 } from './clients.ts';
+import { db, s3, sns } from './clients.ts';
 import { getResources } from './resources.ts';
+import { PublishCommand } from '@aws-sdk/client-sns';
 
 export interface Order {
   orderId: string;
@@ -21,7 +22,7 @@ export interface NewOrder {
 }
 
 export async function placeOrder(input: NewOrder): Promise<Order> {
-  const { tableName, bucketName } = await getResources();
+  const { tableName, bucketName, topicArn } = await getResources();
   const orderId = randomUUID();
   const order: Order = {
     orderId,
@@ -45,6 +46,13 @@ export async function placeOrder(input: NewOrder): Promise<Order> {
       Key: order.receiptKey,
       Body: JSON.stringify(order, null, 2),
       ContentType: 'application/json',
+    }),
+  );
+
+  await sns.send(
+    new PublishCommand({
+      TopicArn: topicArn,
+      Message: JSON.stringify({ type: 'OrderPlaced', orderId, amount: order.amount }),
     }),
   );
 
