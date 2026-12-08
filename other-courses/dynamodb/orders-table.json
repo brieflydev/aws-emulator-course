@@ -1,0 +1,23 @@
+{
+  "TableName": "Orders",
+  "AttributeDefinitions": [
+    { "AttributeName": "userId", "AttributeType": "S" },
+    { "AttributeName": "orderDate", "AttributeType": "S" },
+    { "AttributeName": "productName", "AttributeType": "S" }
+  ],
+  "KeySchema": [
+    { "AttributeName": "userId", "KeyType": "HASH" },
+    { "AttributeName": "orderDate", "KeyType": "RANGE" }
+  ],
+  "GlobalSecondaryIndexes": [
+    {
+      "IndexName": "productName-orderDate-index",
+      "KeySchema": [
+        { "AttributeName": "productName", "KeyType": "HASH" },
+        { "AttributeName": "orderDate", "KeyType": "RANGE" }
+      ],
+      "Projection": { "ProjectionType": "ALL" }
+    }
+  ],
+  "BillingMode": "PAY_PER_REQUEST"
+}

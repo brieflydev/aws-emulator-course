@@ -1,0 +1,14 @@
+{
+  "Users": [
+    { "PutRequest": { "Item": { "userId": { "S": "user1" }, "name": { "S": "Alice Johnson" }, "email": { "S": "alice@example.com" }, "age": { "N": "28" } } } },
+    { "PutRequest": { "Item": { "userId": { "S": "user2" }, "name": { "S": "Bob Smith" }, "email": { "S": "bob@example.com" }, "age": { "N": "35" } } } },
+    { "PutRequest": { "Item": { "userId": { "S": "user3" }, "name": { "S": "Charlie Davis" }, "email": { "S": "charlie@example.com" }, "age": { "N": "32" } } } }
+  ],
+  "Orders": [
+    { "PutRequest": { "Item": { "userId": { "S": "user1" }, "orderDate": { "S": "2024-01-15" }, "productName": { "S": "Laptop" }, "amount": { "N": "1200" } } } },
+    { "PutRequest": { "Item": { "userId": { "S": "user1" }, "orderDate": { "S": "2024-01-20" }, "productName": { "S": "Mouse" }, "amount": { "N": "25" } } } },
+    { "PutRequest": { "Item": { "userId": { "S": "user1" }, "orderDate": { "S": "2024-02-05" }, "productName": { "S": "Keyboard" }, "amount": { "N": "75" } } } },
+    { "PutRequest": { "Item": { "userId": { "S": "user2" }, "orderDate": { "S": "2024-01-18" }, "productName": { "S": "Monitor" }, "amount": { "N": "300" } } } },
+    { "PutRequest": { "Item": { "userId": { "S": "user2" }, "orderDate": { "S": "2024-02-10" }, "productName": { "S": "Laptop" }, "amount": { "N": "1500" } } } }
+  ]
+}

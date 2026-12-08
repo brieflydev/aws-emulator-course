@@ -1,0 +1,10 @@
+{
+  "name": "dynamodb-app",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "3.1179.0",
+    "@aws-sdk/client-dynamodb-streams": "3.1179.0",
+    "@aws-sdk/lib-dynamodb": "3.1179.0"
+  }
+}

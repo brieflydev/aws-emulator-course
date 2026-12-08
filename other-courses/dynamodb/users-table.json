@@ -1,0 +1,17 @@
+{
+  "TableName": "Users",
+  "AttributeDefinitions": [
+    { "AttributeName": "userId", "AttributeType": "S" },
+    { "AttributeName": "email", "AttributeType": "S" }
+  ],
+  "KeySchema": [{ "AttributeName": "userId", "KeyType": "HASH" }],
+  "GlobalSecondaryIndexes": [
+    {
+      "IndexName": "email-index",
+      "KeySchema": [{ "AttributeName": "email", "KeyType": "HASH" }],
+      "Projection": { "ProjectionType": "KEYS_ONLY" }
+    }
+  ],
+  "BillingMode": "PAY_PER_REQUEST",
+  "StreamSpecification": { "StreamEnabled": true, "StreamViewType": "NEW_AND_OLD_IMAGES" }
+}
