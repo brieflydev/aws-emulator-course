@@ -1,0 +1,21 @@
+{
+  "Comment": "Demonstrates Pass, Wait, and Succeed states",
+  "StartAt": "PassState",
+  "States": {
+    "PassState": {
+      "Type": "Pass",
+      "Result": {
+        "message": "Starting workflow"
+      },
+      "Next": "WaitState"
+    },
+    "WaitState": {
+      "Type": "Wait",
+      "Seconds": 3,
+      "Next": "SucceedPath"
+    },
+    "SucceedPath": {
+      "Type": "Succeed"
+    }
+  }
+}

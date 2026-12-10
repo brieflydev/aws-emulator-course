@@ -1,0 +1,10 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: My first CloudFormation template - creates an S3 bucket
+
+Resources:
+  MyFirstBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: my-cloudformation-demo-bucket-12345
+      VersioningConfiguration:
+        Status: Enabled
